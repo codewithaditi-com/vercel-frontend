@@ -13,8 +13,6 @@ interface SettingsPageProps {
   backendOnline: boolean | null;
   onCheckHealth: () => Promise<void>;
   onClearHistory: () => Promise<void>;
-  account: { name: string; email: string };
-  onLogout: () => Promise<void>;
 }
 
 export function SettingsPage({
@@ -23,8 +21,6 @@ export function SettingsPage({
   backendOnline,
   onCheckHealth,
   onClearHistory,
-  account,
-  onLogout,
 }: SettingsPageProps) {
   const [historyCleared, setHistoryCleared] = useState(false);
   const [clearError, setClearError] = useState<string | null>(null);
@@ -69,7 +65,7 @@ export function SettingsPage({
         </p>
       </div>
 
-      {/* Profile Identity Block */}
+      {/* Guest Mode */}
       <section
         aria-labelledby="profile-heading"
         className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
@@ -78,20 +74,13 @@ export function SettingsPage({
           <UserAvatarCircle size="lg" />
           <div>
             <h2 id="profile-heading" className="font-headline text-title-lg text-light-on-surface">
-              {account.name}
+              Guest mode
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {account.email}
+              No account or database is required. Scan history is stored only in this browser.
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => void onLogout()}
-          className="inline-flex items-center justify-center px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-warning"
-        >
-          Sign out
-        </button>
       </section>
 
       {/* Language Preferences */}
@@ -267,7 +256,7 @@ export function SettingsPage({
             Clear Scan History
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Permanently remove all saved message analyses from this device and backend history.
+            Permanently remove all saved message analyses from this browser.
           </p>
           {clearError && (
             <p role="alert" className="font-body text-body-md text-light-error mt-1">
